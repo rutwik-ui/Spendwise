@@ -1,7 +1,9 @@
-import type { LucideIcon } from 'lucide-react';
+import type { ComponentType } from 'react';
+
+type TileIcon = ComponentType<{ className?: string }>;
 
 type Props = {
-  icon: LucideIcon;
+  icon: TileIcon;
   label: string;
   tone: string; // solid background colour, no gradients
   className?: string;
@@ -26,7 +28,7 @@ export function FloatTile({ icon: Icon, label, tone, className = '', delay = 0, 
         className={`animate-tile-float grid place-items-center text-white shadow-[0_18px_40px_-16px_rgba(15,18,51,0.35)] ring-1 ring-black/5 ${SIZE[size]}`}
         style={{ backgroundColor: tone, animationDelay: `${delay}s` }}
       >
-        <Icon className="size-[45%]" strokeWidth={1.8} />
+        <Icon className="size-[45%]" />
       </div>
       <span className="mt-2 block text-center font-mono text-[10px] uppercase tracking-[0.14em] text-ink-3">{label}</span>
     </div>

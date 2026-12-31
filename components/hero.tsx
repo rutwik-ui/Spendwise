@@ -1,6 +1,7 @@
 
 import Link from 'next/link';
-import { ArrowRight, Megaphone, LineChart, Users, Camera, Check } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
+import { GoogleAnalyticsMark, GoogleAdsMark, MetaMark, InstagramMark } from '@/components/brand-mark';
 import { FloatTile } from './float-tile';
 
 export function Hero() {
@@ -10,10 +11,10 @@ export function Hero() {
         {/* tiles sit in the same 1200px content frame as the copy, so their edges line up with the page grid */}
         <div aria-hidden className="pointer-events-none absolute inset-x-5 inset-y-0 md:inset-x-10">
           {/* floating tiles sit in the gutters so they never touch the copy */}
-          <FloatTile icon={LineChart} label="Analytics" tone="#14163a" className="left-0 top-16" size="lg" />
-          <FloatTile icon={Megaphone} label="Google Ads" tone="#2f5bd3" className="right-0 top-10" size="md" delay={0.4} />
-          <FloatTile icon={Users} label="Meta Ads" tone="#1d4ed8" className="left-0 top-[36%]" size="md" delay={0.8} />
-          <FloatTile icon={Camera} label="Instagram" tone="#be185d" className="right-0 top-[44%]" size="sm" delay={1.2} />
+          <FloatTile icon={GoogleAnalyticsMark} label="Analytics" tone="#14163a" className="left-0 top-16" size="lg" />
+          <FloatTile icon={GoogleAdsMark} label="Google Ads" tone="#2f5bd3" className="right-0 top-10" size="md" delay={0.4} />
+          <FloatTile icon={MetaMark} label="Meta Ads" tone="#1d4ed8" className="left-0 top-[36%]" size="md" delay={0.8} />
+          <FloatTile icon={InstagramMark} label="Instagram" tone="#be185d" className="right-0 top-[44%]" size="sm" delay={1.2} />
 
         </div>
 

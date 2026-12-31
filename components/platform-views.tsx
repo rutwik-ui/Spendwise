@@ -1,16 +1,17 @@
+import type React from "react";
 'use client';
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { LineChart, Megaphone, Users, Camera } from 'lucide-react';
+import { GoogleAnalyticsMark, GoogleAdsMark, MetaMark, InstagramMark } from '@/components/brand-mark';
 
 type Tab = 'analytics' | 'ads' | 'meta' | 'insta';
 
-const TABS: { key: Tab; label: string; icon: typeof LineChart }[] = [
-  { key: 'analytics', label: 'Google Analytics', icon: LineChart },
-  { key: 'ads', label: 'Google Ads', icon: Megaphone },
-  { key: 'meta', label: 'Meta Ads', icon: Users },
-  { key: 'insta', label: 'Instagram', icon: Camera },
+const TABS: { key: Tab; label: string; icon: (p: { className?: string }) => React.ReactElement }[] = [
+  { key: 'analytics', label: 'Google Analytics', icon: GoogleAnalyticsMark },
+  { key: 'ads', label: 'Google Ads', icon: GoogleAdsMark },
+  { key: 'meta', label: 'Meta Ads', icon: MetaMark },
+  { key: 'insta', label: 'Instagram', icon: InstagramMark },
 ];
 
 const CHART_TITLE: Record<Tab, string> = {
