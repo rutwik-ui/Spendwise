@@ -1,15 +1,14 @@
 /**
- * Brand logo slot. Replace the placeholder below with the client's real logo file
- * (place it at /public/logo.svg and set `src`). Kept as a single component so the
- * header, footer and favicon all update from one place.
+ * Spendwise mark. Two files, one per theme: the black mark on light, the white mark on dark.
+ * The theme switch is handled in globals.css via data-theme, so no JavaScript is needed.
  */
 export function Logo({ className = '' }: { className?: string }) {
   return (
-    <span
-      aria-label="Brand logo placeholder"
-      className={`inline-flex h-9 min-w-9 items-center justify-center rounded-lg border border-dashed border-ink-3/60 px-2 font-mono text-[10px] tracking-widest text-ink-3 ${className}`}
-    >
-      LOGO
+    <span className={`relative inline-flex size-9 shrink-0 ${className}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/brand/logo-dark.png" alt="" width={512} height={512} className="logo-dark size-full object-contain" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/brand/logo-light.png" alt="" width={512} height={512} className="logo-light size-full object-contain" />
     </span>
   );
 }

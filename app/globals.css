@@ -170,3 +170,7 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Logo swap by theme: black mark on light, white mark on dark. */
+[data-theme='light'] .logo-dark { display: none; }
+[data-theme='dark'] .logo-light { display: none; }
