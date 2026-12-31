@@ -92,7 +92,7 @@ export function ReportView() {
     <div className="mx-auto max-w-[1200px] px-5 pb-24 pt-12 md:px-10 md:pt-16">
       {/* Header: score ring with a gradient stroke */}
       <TiltCard max={3}>
-        <header className="grid gap-8 rounded-3xl border border-line bg-surface p-8 md:grid-cols-[auto_1fr] md:items-center md:p-10">
+        <header className="grid gap-8 rounded-3xl border border-line surface-3d p-8 md:grid-cols-[auto_1fr] md:items-center md:p-10">
           <div className="relative mx-auto grid size-[220px] place-items-center">
             <svg viewBox="0 0 220 220" className="ring-glow absolute inset-0 size-full -rotate-90" aria-hidden>
               <defs>
@@ -113,7 +113,7 @@ export function ReportView() {
               />
             </svg>
             <div className="text-center">
-              <p className="text-5xl font-semibold tracking-tight tabular-nums">{r.score}</p>
+              <p className="text-grad text-5xl font-semibold tracking-tight tabular-nums">{r.score}</p>
               <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-3">out of 900</p>
             </div>
           </div>
@@ -139,7 +139,7 @@ export function ReportView() {
       {/* KPI cards */}
       <section className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {kpis.map((k) => (
-          <div key={k.label} className="relative overflow-hidden rounded-2xl border border-line bg-surface p-6">
+          <div key={k.label} className="relative overflow-hidden rounded-2xl border border-line surface-3d p-6">
             <div className="flex items-start justify-between gap-3">
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-3">{k.label}</p>
               <span className={`inline-flex items-center gap-1 rounded-full border border-line px-2.5 py-1 text-[11px] font-medium ${TONE_TEXT[k.tone]}`}>

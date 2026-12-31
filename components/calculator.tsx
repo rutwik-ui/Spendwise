@@ -31,7 +31,7 @@ export function Calculator() {
 
   return (
     <div className="grid gap-5 lg:grid-cols-[1fr_1.1fr]">
-      <div className="flex flex-col rounded-2xl border border-line bg-surface p-7">
+      <div className="flex flex-col rounded-2xl border border-line surface-3d p-7">
         <h3 className="text-lg font-semibold tracking-tight">Your numbers</h3>
         <p className="mt-1 text-sm text-ink-3">Illustrative inputs. Change them to match your own account.</p>
 
@@ -51,7 +51,7 @@ export function Calculator() {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-line bg-surface p-7">
+      <div className="rounded-2xl border border-line surface-3d p-7">
         <h3 className="text-lg font-semibold tracking-tight">Result</h3>
         <p className="mt-1 text-sm text-ink-3">Revenue, profit and where the break-even sits.</p>
 

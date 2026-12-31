@@ -73,7 +73,7 @@ export default function HomePage() {
           {STEPS.map((s, i) => (
             <li key={s.t} className="relative">
             <TiltCard max={4}>
-            <div className="flex h-full flex-col rounded-2xl border border-line bg-surface p-7">
+            <div className="flex h-full flex-col rounded-2xl border border-line surface-3d p-7">
               <div className="flex items-center justify-between">
                 <span className="relative z-10 grid size-14 place-items-center rounded-2xl border border-line-2 bg-canvas font-mono text-sm text-ink">0{i + 1}</span>
                 <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-3">{['Input', 'Output', 'Action'][i]}</span>
@@ -93,7 +93,7 @@ export default function HomePage() {
       {/* Score pillars */}
       <section className="mx-auto max-w-[1200px] px-5 pb-24 md:px-10">
         <div className="grid gap-5 lg:grid-cols-[1fr_1.2fr]">
-          <div className="flex flex-col rounded-2xl border border-line bg-surface p-8">
+          <div className="flex flex-col rounded-2xl border border-line surface-3d p-8">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-3">Score</p>
             <h2 className="mt-3 text-[30px] font-semibold leading-tight tracking-[-0.02em]">One number from 300 to 900.</h2>
             <p className="mt-4 leading-relaxed text-ink-3">Six weighted areas, shown separately, so you know exactly which one is pulling the score down.</p>
@@ -121,7 +121,7 @@ export default function HomePage() {
               </dl>
             </div>
           </div>
-          <div id="report" className="flex flex-col rounded-2xl border border-line bg-surface p-8">
+          <div id="report" className="flex flex-col rounded-2xl border border-line surface-3d p-8">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-3">Inside the report</p>
             <h2 className="mt-3 text-[30px] font-semibold leading-tight tracking-[-0.02em]">Everything the score is built from.</h2>
             <p className="mt-4 leading-relaxed text-ink-3">Each number comes with the reason behind it, in plain language. Budget split, Meta or Google, and ROAS projections are on the same page.</p>
@@ -184,7 +184,7 @@ export default function HomePage() {
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           {CATEGORIES.map((c) => (
             <TiltCard key={c.t} max={4}>
-            <Link href={c.href} className="group flex h-full flex-col rounded-2xl border border-line bg-surface p-7 transition-[border-color,transform] duration-300 ease-out hover:border-line-2 active:scale-[0.99]">
+            <Link href={c.href} className="group flex h-full flex-col rounded-2xl border border-line surface-3d p-7 transition-[border-color,transform] duration-300 ease-out hover:border-line-2 active:scale-[0.99]">
               <c.icon className="size-5 text-ink-3" aria-hidden />
               <h3 className="mt-8 text-xl font-semibold tracking-tight">{c.t}</h3>
               <p className="mt-3 flex-1 leading-relaxed text-ink-3">{c.d}</p>
@@ -206,7 +206,7 @@ export default function HomePage() {
             <h2 className="mt-3 text-[34px] font-semibold leading-[1.1] tracking-[-0.03em] md:text-[40px]">Short answers.</h2>
             <p className="mt-4 leading-relaxed text-ink-3">The privacy page has the full detail.</p>
           </div>
-          <div className="divide-y divide-line rounded-2xl border border-line bg-surface">
+          <div className="divide-y divide-line rounded-2xl border border-line surface-3d">
             {FAQ.map((f) => (
               <details key={f.q} className="group px-7 py-5 [&_summary::-webkit-details-marker]:hidden">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-[15px] font-medium text-ink">

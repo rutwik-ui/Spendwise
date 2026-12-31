@@ -313,7 +313,7 @@ export function PlatformViews() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.35 }}
-                className="rounded-2xl border border-line bg-surface p-5"
+                className="rounded-2xl border border-line surface-3d p-5"
               >
                 <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-3">{k.label}</p>
                 <p className="mt-2 text-[32px] font-semibold tracking-[-0.02em] text-ink">{k.value}</p>
@@ -323,7 +323,7 @@ export function PlatformViews() {
           </AnimatePresence>
         </div>
 
-        <div className="rounded-2xl border border-line bg-surface p-6">
+        <div className="rounded-2xl border border-line surface-3d p-6">
           <div className="flex items-start justify-between gap-4">
             <div>
               <h3 className="text-lg font-semibold tracking-tight">{CHART_TITLE[tab]}</h3>

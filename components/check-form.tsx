@@ -299,7 +299,7 @@ export function CheckForm() {
 
 function Panel({ id, title, copy, children }: { id: string; title: string; copy: string; children: React.ReactNode }) {
   return (
-    <section id={id} className="scroll-mt-28 rounded-2xl border border-line bg-surface p-7 md:p-8">
+    <section id={id} className="scroll-mt-28 rounded-2xl border border-line surface-3d p-7 md:p-8">
       <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
       <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-ink-3">{copy}</p>
       <div className="mt-7 space-y-6">{children}</div>

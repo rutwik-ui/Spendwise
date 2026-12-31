@@ -80,7 +80,7 @@ export function Hero() {
         {/* Source strip: the four places the numbers come from */}
         <div className="mx-auto mt-16 max-w-[820px]">
           <p className="text-center font-mono text-[11px] uppercase tracking-[0.16em] text-ink-3">Built for the numbers from</p>
-          <ul className="mt-6 grid grid-cols-2 divide-x divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface sm:grid-cols-4 sm:divide-y-0">
+          <ul className="mt-6 grid grid-cols-2 divide-x divide-y divide-line overflow-hidden rounded-2xl border border-line surface-3d sm:grid-cols-4 sm:divide-y-0">
             {SOURCES.map(({ name, Mark }) => (
               <li key={name} className="flex items-center justify-center gap-2.5 whitespace-nowrap px-3 py-5 text-[13px] font-medium text-ink-2 sm:gap-3 sm:px-4 sm:text-sm">
                 <Mark className="size-5 text-ink" />
@@ -92,7 +92,7 @@ export function Hero() {
 
         {/* Product preview: a sample account, with a live-looking score gauge and chart */}
         <TiltCard max={4} className="relative mx-auto mt-14 w-full max-w-[1040px]">
-        <div className="rounded-2xl border border-line bg-surface p-3 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.5)]">
+        <div className="rounded-2xl border border-line surface-3d p-3 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.5)]">
           <div className="grid gap-3 md:grid-cols-[200px_1fr]">
             <aside className="hidden rounded-xl bg-surface-2 p-4 md:block">
               <div className="flex items-center gap-2.5">
