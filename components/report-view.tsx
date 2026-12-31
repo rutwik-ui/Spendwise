@@ -46,12 +46,26 @@ export function ReportView() {
   const [data, setData] = useState<Stored | null | 'missing'>(null);
 
   useEffect(() => {
+    let parsed: Stored | null = null;
     try {
       const raw = sessionStorage.getItem('ahc-report');
-      setData(raw ? (JSON.parse(raw) as Stored) : 'missing');
+      if (raw) parsed = JSON.parse(raw) as Stored;
     } catch {
-      setData('missing');
+      parsed = null;
     }
+    if (!parsed) {
+      try {
+        const m = window.location.hash.match(/^#d=([A-Za-z0-9_-]+)$/);
+        if (m) {
+          const b64 = m[1].replace(/-/g, '+').replace(/_/g, '/');
+          const pad = b64.length % 4 === 0 ? '' : '='.repeat(4 - (b64.length % 4));
+          parsed = JSON.parse(decodeURIComponent(escape(atob(b64 + pad)))) as Stored;
+        }
+      } catch {
+        parsed = null;
+      }
+    }
+    setData(parsed ?? 'missing');
   }, []);
 
   if (data === null) return <div className="min-h-[60vh]" aria-busy="true" />;

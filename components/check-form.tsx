@@ -131,18 +131,22 @@ export function CheckForm() {
       qualifiedRate: null,
     };
     const result = evaluate(inputs);
+    const d2cSplit = isD2C ? { awareness: num(f.splitAwareness), sales: num(f.splitSales), retargeting: num(f.splitRetargeting) } : null;
+    const payload = JSON.stringify({ brand: f.brand.trim(), website: f.website.trim(), inputs, result, d2cSplit });
     try {
-      const d2cSplit = isD2C ? { awareness: num(f.splitAwareness), sales: num(f.splitSales), retargeting: num(f.splitRetargeting) } : null;
-      sessionStorage.setItem('ahc-report', JSON.stringify({ brand: f.brand.trim(), website: f.website.trim(), inputs, result, d2cSplit }));
+      sessionStorage.setItem('ahc-report', payload);
     } catch {
-      /* storage can be blocked; the report page then shows a prompt to run the check again */
+      /* storage can be blocked in some browsers; the URL carries the report instead */
     }
-    window.location.href = '/report/';
+    // The URL fragment is never sent to the server, and works where storage is blocked.
+    const encoded = btoa(unescape(encodeURIComponent(payload))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    window.location.href = `/report/#d=${encoded}`;
   }
 
   const [active, setActive] = useState(STEPS[0].id);
   useEffect(() => {
     const els = STEPS.map((st) => document.getElementById(st.id)).filter(Boolean) as HTMLElement[];
+    if (typeof IntersectionObserver === 'undefined') return;
     const io = new IntersectionObserver(
       (entries) => {
         const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
