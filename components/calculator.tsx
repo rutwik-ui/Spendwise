@@ -85,7 +85,7 @@ export function Calculator() {
         <div className="mt-6 space-y-3">
           {[
             { label: 'Revenue', v: revenue, c: 'var(--color-ink-2)' },
-            { label: 'Spend', v: spend, c: 'var(--color-navy)' },
+            { label: 'Spend', v: spend, c: 'var(--color-ink)' },
             { label: 'Profit', v: Math.max(profit, 0), c: 'var(--color-good)' },
           ].map((b) => (
             <div key={b.label} className="grid grid-cols-[72px_1fr_auto] items-center gap-3 text-sm">

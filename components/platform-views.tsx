@@ -1,7 +1,7 @@
-import type React from "react";
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import type React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { GoogleAnalyticsMark, GoogleAdsMark, MetaMark, InstagramMark } from '@/components/brand-mark';
 
@@ -70,6 +70,8 @@ const H = 300;
 const PAD = { l: 48, r: 48, t: 16, b: 32 };
 
 function LineChart2() {
+  const [hi, setHi] = useState<number | null>(null);
+  const wrap = useRef<HTMLDivElement>(null);
   const iw = W - PAD.l - PAD.r;
   const ih = H - PAD.t - PAD.b;
   const maxS = 4000;
@@ -83,8 +85,23 @@ function LineChart2() {
   const cPath = smoothPath(cPts);
   const area = `${sPath} L${x(SESSIONS.length - 1)},${PAD.t + ih} L${x(0)},${PAD.t + ih} Z`;
 
+  const onMove = (e: React.MouseEvent<SVGSVGElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const vx = ((e.clientX - r.left) / r.width) * W;
+    const idx = Math.round(((vx - PAD.l) / iw) * (SESSIONS.length - 1));
+    setHi(Math.min(SESSIONS.length - 1, Math.max(0, idx)));
+  };
+
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full" role="img" aria-label="Sessions and conversions by day">
+    <div ref={wrap} className="relative">
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      className="block h-auto w-full"
+      role="img"
+      aria-label="Sessions and conversions by day. Hover to read values."
+      onMouseMove={onMove}
+      onMouseLeave={() => setHi(null)}
+    >
       {[0, 1, 2, 3, 4].map((i) => {
         const y = PAD.t + (ih / 4) * i;
         const left = `${(4 - i) * 1}K`;
@@ -97,13 +114,31 @@ function LineChart2() {
           </g>
         );
       })}
-      <motion.path d={area} fill="var(--color-navy)" fillOpacity={0.06} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8 }} />
-      <motion.path d={sPath} fill="none" stroke="var(--color-navy)" strokeWidth={2.2} strokeLinecap="round" initial={{ pathLength: 0 } as never} animate={{ pathLength: 1 } as never} transition={{ duration: 1.2, ease: 'easeOut' }} />
+      <motion.path d={area} fill="var(--color-ink)" fillOpacity={0.06} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8 }} />
+      <motion.path d={sPath} fill="none" stroke="var(--color-ink)" strokeWidth={2.2} strokeLinecap="round" initial={{ pathLength: 0 } as never} animate={{ pathLength: 1 } as never} transition={{ duration: 1.2, ease: 'easeOut' }} />
       <motion.path d={cPath} fill="none" stroke="var(--color-ink-3)" strokeWidth={2.2} strokeLinecap="round" initial={{ pathLength: 0 } as never} animate={{ pathLength: 1 } as never} transition={{ duration: 1.2, ease: 'easeOut', delay: 0.15 }} />
       {['Day 1', 'Day 6', 'Day 11', 'Day 16', 'Day 21', 'Day 26', 'Day 30'].map((t, i) => (
         <text key={t} x={PAD.l + (i / 6) * iw} y={H - 8} textAnchor={i === 0 ? 'start' : i === 6 ? 'end' : 'middle'} className="fill-ink-3 font-mono text-[10px]">{t}</text>
       ))}
+      {hi !== null && (
+        <g pointerEvents="none">
+          <line x1={x(hi)} x2={x(hi)} y1={PAD.t} y2={PAD.t + ih} stroke="var(--color-ink-3)" strokeDasharray="3 3" />
+          <circle cx={x(hi)} cy={yS(SESSIONS[hi])} r={4.5} fill="var(--color-ink)" stroke="var(--color-surface)" strokeWidth={2} />
+          <circle cx={x(hi)} cy={yC(CONVERSIONS[hi])} r={4.5} fill="var(--color-ink-3)" stroke="var(--color-surface)" strokeWidth={2} />
+        </g>
+      )}
     </svg>
+    {hi !== null && (
+      <div
+        className="pointer-events-none absolute top-2 z-10 w-44 rounded-xl border border-line bg-surface px-3.5 py-2.5 text-xs shadow-sm"
+        style={{ left: `clamp(8px, calc(${(x(hi) / W) * 100}% - 88px), calc(100% - 184px))` }}
+      >
+        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-3">Day {hi + 1}</p>
+        <p className="mt-1.5 flex items-center justify-between text-ink-2"><span className="flex items-center gap-2"><span className="size-2 rounded-full bg-ink" />Sessions</span><span className="font-semibold tabular-nums text-ink">{SESSIONS[hi].toLocaleString('en-IN')}</span></p>
+        <p className="mt-1 flex items-center justify-between text-ink-2"><span className="flex items-center gap-2"><span className="size-2 rounded-full bg-ink-3" />Conversions</span><span className="font-semibold tabular-nums text-ink">{CONVERSIONS[hi]}</span></p>
+      </div>
+    )}
+    </div>
   );
 }
 
@@ -152,7 +187,7 @@ function BarsChart() {
 }
 
 const FUNNEL = [
-  { label: 'Reach', value: 312000, color: 'var(--color-navy)' },
+  { label: 'Reach', value: 312000, color: 'var(--color-ink)' },
   { label: 'Link clicks', value: 9400, color: 'var(--color-ink-2)' },
   { label: 'Landing views', value: 6100, color: 'var(--color-ink-3)' },
   { label: 'Purchases', value: 214, color: 'var(--color-good)' },
@@ -186,7 +221,7 @@ function FunnelChart() {
 }
 
 const DONUT = [
-  { label: 'Reels', value: 46, color: 'var(--color-navy)' },
+  { label: 'Reels', value: 46, color: 'var(--color-ink)' },
   { label: 'Stories', value: 28, color: 'var(--color-ink-3)' },
   { label: 'Feed', value: 18, color: 'var(--color-ink-2)' },
   { label: 'Carousels', value: 8, color: 'var(--color-good)' },
@@ -295,7 +330,7 @@ export function PlatformViews() {
               <p className="mt-1 text-sm text-ink-3">Sample data, illustrative only</p>
             </div>
             <div className="hidden items-center gap-4 text-xs text-ink-3 sm:flex">
-              <span className="inline-flex items-center gap-2"><span className="size-2.5 rounded-sm bg-navy" aria-hidden />Sessions</span>
+              <span className="inline-flex items-center gap-2"><span className="size-2.5 rounded-sm bg-ink" aria-hidden />Sessions</span>
               <span className="inline-flex items-center gap-2"><span className="size-2.5 rounded-sm bg-amber" aria-hidden />Conversions</span>
             </div>
           </div>
