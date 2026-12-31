@@ -53,9 +53,9 @@ export function SiteHeader() {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-4 px-5 md:gap-6 md:px-10">
-        <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="Ad Health Checker home">
+        <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="Spendwise home">
           <Logo />
-          <span className="whitespace-nowrap text-[15px] font-semibold tracking-tight">Ad Health Checker</span>
+          <span className="whitespace-nowrap text-[15px] font-semibold tracking-tight">Spendwise</span>
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-0.5 xl:flex">

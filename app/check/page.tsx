@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { CheckForm } from '@/components/check-form';
 
-export const metadata: Metadata = { title: 'Check your ad account · Ad Health Checker' };
+export const metadata: Metadata = { title: 'Check your ad account · Spendwise' };
 
 export default function CheckPage() {
   return (

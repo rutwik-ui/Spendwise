@@ -8,7 +8,7 @@ export function SiteFooter() {
         <div>
           <div className="flex items-center gap-2.5">
             <Logo />
-            <span className="text-[15px] font-semibold tracking-tight">Ad Health Checker</span>
+            <span className="text-[15px] font-semibold tracking-tight">Spendwise</span>
           </div>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink-3">
             A free health check for paid media accounts, built for performance marketers who want the next decision to be clear.

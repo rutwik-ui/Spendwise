@@ -4,7 +4,7 @@ import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 
 export const metadata: Metadata = {
-  title: 'Ad Health Checker: score your ad account in two minutes',
+  title: 'Spendwise: score your ad account in two minutes',
   description:
     'Enter 30 days of ad numbers. Get a 300 to 900 health score, a budget split check, a Meta or Google recommendation and three ranked fixes.',
 };

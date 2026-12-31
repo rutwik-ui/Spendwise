@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-export const metadata: Metadata = { title: 'Privacy and data · Ad Health Checker' };
+export const metadata: Metadata = { title: 'Privacy and data · Spendwise' };
 
 const SECTIONS = [
   {
