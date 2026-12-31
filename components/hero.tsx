@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight, Check } from 'lucide-react';
 import { GoogleAnalyticsMark, GoogleAdsMark, MetaMark, InstagramMark } from '@/components/brand-mark';
+import { TiltCard } from '@/components/tilt-card';
 
 const SOURCES = [
   { name: 'Google Analytics', Mark: GoogleAnalyticsMark },
@@ -53,14 +54,14 @@ export function Hero() {
           <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row">
             <Link
               href="/check/"
-              className="group inline-flex h-12 items-center gap-2 rounded-full bg-navy px-6 text-[15px] font-medium text-white ring-1 ring-white/10 transition-transform active:scale-[0.98]"
+              className="group inline-flex h-12 items-center gap-2 rounded-full bg-navy px-6 text-[15px] font-medium text-white ring-1 ring-white/10 transition duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-12px_rgba(0,0,0,0.6)] active:translate-y-0 active:scale-[0.97]"
             >
               Start the free check
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
             </Link>
             <Link
               href="/#method"
-              className="inline-flex h-12 items-center rounded-full border border-line bg-surface px-6 text-[15px] font-medium text-ink transition-colors hover:border-line-2"
+              className="inline-flex h-12 items-center rounded-full border border-line bg-surface px-6 text-[15px] font-medium text-ink transition duration-300 ease-out hover:-translate-y-0.5 hover:border-line-2 active:scale-[0.97]"
             >
               How the score works
             </Link>
@@ -90,7 +91,8 @@ export function Hero() {
         </div>
 
         {/* Product preview: a sample account, with a live-looking score gauge and chart */}
-        <div className="relative mx-auto mt-14 w-full max-w-[1040px] rounded-2xl border border-line bg-surface p-3">
+        <TiltCard max={4} className="relative mx-auto mt-14 w-full max-w-[1040px]">
+        <div className="rounded-2xl border border-line bg-surface p-3 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.5)]">
           <div className="grid gap-3 md:grid-cols-[200px_1fr]">
             <aside className="hidden rounded-xl bg-surface-2 p-4 md:block">
               <div className="flex items-center gap-2.5">
@@ -181,6 +183,7 @@ export function Hero() {
             </div>
           </div>
         </div>
+        </TiltCard>
       </div>
     </section>
   );
