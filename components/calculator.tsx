@@ -84,7 +84,7 @@ export function Calculator() {
 
         <div className="mt-6 space-y-3">
           {[
-            { label: 'Revenue', v: revenue, c: 'var(--color-info)' },
+            { label: 'Revenue', v: revenue, c: 'var(--color-ink-2)' },
             { label: 'Spend', v: spend, c: 'var(--color-navy)' },
             { label: 'Profit', v: Math.max(profit, 0), c: 'var(--color-good)' },
           ].map((b) => (

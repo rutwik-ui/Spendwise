@@ -41,7 +41,7 @@ export function ReportView() {
       <section className="mx-auto max-w-[760px] px-5 py-24 text-center md:px-10">
         <h1 className="text-[40px] font-semibold tracking-[-0.03em]">No report yet</h1>
         <p className="mt-4 text-ink-3">Run the free check first. It takes about two minutes.</p>
-        <Link href="/check/" className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-navy px-6 text-[15px] font-medium text-white">
+        <Link href="/check/" className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-navy px-6 text-[15px] font-medium text-white ring-1 ring-white/10">
           Start the free check <ArrowRight className="size-4" aria-hidden />
         </Link>
       </section>
@@ -70,7 +70,7 @@ export function ReportView() {
             <circle cx="110" cy="110" r={radius} fill="none" stroke="var(--color-surface-2)" strokeWidth="14" />
             <motion.circle
               cx="110" cy="110" r={radius} fill="none" strokeWidth="14" strokeLinecap="round"
-              stroke={r.band === 'Fair' ? 'var(--color-amber)' : r.score >= 600 ? 'var(--color-good)' : 'var(--color-bad)'}
+              stroke={r.band === 'Fair' ? 'var(--color-ink-3)' : r.score >= 600 ? 'var(--color-good)' : 'var(--color-bad)'}
               strokeDasharray={circ}
               initial={{ strokeDashoffset: circ }}
               animate={{ strokeDashoffset: circ - progress * circ }}
@@ -113,7 +113,7 @@ export function ReportView() {
                   <span className="font-semibold tabular-nums">{p.score}</span>
                 </div>
                 <div className="mt-2 h-2 rounded-full bg-surface-2">
-                  <motion.div className="h-2 rounded-full" style={{ backgroundColor: p.score >= 80 ? 'var(--color-good)' : p.score >= 60 ? 'var(--color-amber)' : 'var(--color-bad)' }}
+                  <motion.div className="h-2 rounded-full" style={{ backgroundColor: p.score >= 80 ? 'var(--color-good)' : p.score >= 60 ? 'var(--color-ink-3)' : 'var(--color-bad)' }}
                     initial={{ width: 0 }} animate={{ width: `${p.score}%` }} transition={{ duration: 0.8, ease: 'easeOut' }} />
                 </div>
                 <ul className="mt-2 space-y-1 text-xs leading-relaxed text-ink-3">

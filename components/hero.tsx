@@ -11,16 +11,16 @@ export function Hero() {
         {/* tiles sit in the same 1200px content frame as the copy, so their edges line up with the page grid */}
         <div aria-hidden className="pointer-events-none absolute inset-x-5 inset-y-0 md:inset-x-10">
           {/* floating tiles sit in the gutters so they never touch the copy */}
-          <FloatTile icon={GoogleAnalyticsMark} label="Analytics" tone="#14163a" className="left-0 top-16" size="lg" />
-          <FloatTile icon={GoogleAdsMark} label="Google Ads" tone="#2f5bd3" className="right-0 top-10" size="md" delay={0.4} />
-          <FloatTile icon={MetaMark} label="Meta Ads" tone="#1d4ed8" className="left-0 top-[36%]" size="md" delay={0.8} />
-          <FloatTile icon={InstagramMark} label="Instagram" tone="#be185d" className="right-0 top-[44%]" size="sm" delay={1.2} />
+          <FloatTile icon={GoogleAnalyticsMark} label="Analytics" tone="#0a0a0a" className="left-0 top-16" size="lg" />
+          <FloatTile icon={GoogleAdsMark} label="Google Ads" tone="#171717" className="right-0 top-10" size="md" delay={0.4} />
+          <FloatTile icon={MetaMark} label="Meta Ads" tone="#262626" className="left-0 top-[36%]" size="md" delay={0.8} />
+          <FloatTile icon={InstagramMark} label="Instagram" tone="#404040" className="right-0 top-[44%]" size="sm" delay={1.2} />
 
         </div>
 
         <div className="mx-auto flex max-w-[1000px] flex-col items-center text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs text-ink-2 shadow-[0_1px_0_rgba(15,18,51,0.03)]">
-            <span className="size-1.5 rounded-full bg-amber" aria-hidden />
+          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs text-ink-2 shadow-[0_1px_0_rgba(0,0,0,0.03)]">
+            <span className="size-1.5 rounded-full bg-ink" aria-hidden />
             Free check · about 2 minutes · No login
           </span>
 
@@ -36,7 +36,7 @@ export function Hero() {
           <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row">
             <Link
               href="/check/"
-              className="group inline-flex h-12 items-center gap-2 rounded-full bg-navy px-6 text-[15px] font-medium text-white shadow-[0_10px_24px_-12px_rgba(20,22,58,0.6)] transition-transform active:scale-[0.98]"
+              className="group inline-flex h-12 items-center gap-2 rounded-full bg-navy px-6 text-[15px] font-medium text-white ring-1 ring-white/10 shadow-[0_10px_24px_-12px_rgba(0,0,0,0.6)] transition-transform active:scale-[0.98]"
             >
               Start the free check
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
@@ -57,7 +57,7 @@ export function Hero() {
         </div>
 
         {/* Product preview: a sample account in the same visual language as the tool */}
-        <div className="relative mx-auto mt-16 w-full max-w-[1040px] rounded-2xl border border-line bg-surface p-3 shadow-[0_30px_60px_-30px_rgba(15,18,51,0.25)]">
+        <div className="relative mx-auto mt-16 w-full max-w-[1040px] rounded-2xl border border-line bg-surface p-3 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.25)]">
           <div className="grid gap-3 md:grid-cols-[200px_1fr]">
             <aside className="hidden rounded-xl bg-surface-2 p-4 md:block">
               <div className="flex items-center gap-2.5">
@@ -102,7 +102,7 @@ export function Hero() {
                   <p className="mt-1 text-xs text-ink-3">Last 30 days, sample data</p>
                   <div className="mt-5 flex h-28 items-end gap-1.5">
                     {[38, 52, 46, 61, 58, 70, 64, 77, 72, 84, 80, 92].map((h, i) => (
-                      <span key={i} className="flex-1 rounded-t-md bg-info/80" style={{ height: `${h}%` }} />
+                      <span key={i} className="flex-1 rounded-t-md bg-ink-2/80" style={{ height: `${h}%` }} />
                     ))}
                   </div>
                 </div>
@@ -110,7 +110,7 @@ export function Hero() {
                   <p className="text-sm font-semibold">Budget split</p>
                   <p className="mt-1 text-xs text-ink-3">Target 50 / 30 / 20</p>
                   <div className="mt-5 space-y-3 text-xs">
-                    {[['Always-on', 52, 'bg-navy'], ['Testing', 28, 'bg-amber'], ['Lead magnet', 20, 'bg-good']].map(([n, v, c]) => (
+                    {[['Always-on', 52, 'bg-ink'], ['Testing', 28, 'bg-ink-2'], ['Lead magnet', 20, 'bg-ink-3']].map(([n, v, c]) => (
                       <div key={n as string} className="grid grid-cols-[84px_1fr_36px] items-center gap-3">
                         <span className="text-ink-2">{n}</span>
                         <div className="h-2 rounded-full bg-surface-2"><div className={`h-2 rounded-full ${c}`} style={{ width: `${v}%` }} /></div>

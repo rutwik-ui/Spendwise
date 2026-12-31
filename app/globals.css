@@ -5,20 +5,20 @@
   --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-canvas: #f4f5f8;
+  --color-canvas: #fafafa;
   --color-surface: #ffffff;
-  --color-surface-2: #f0f1f5;
-  --color-line: #e3e5ec;
-  --color-line-2: #d0d4de;
-  --color-ink: #0f1233;
-  --color-ink-2: #3c4156;
-  --color-ink-3: #6b7189;
-  --color-navy: #14163a;
-  --color-amber: #f5b301;
-  --color-good: #15803d;
-  --color-warn: #b45309;
-  --color-bad: #b42318;
-  --color-info: #2f5bd3;
+  --color-surface-2: #f2f2f2;
+  --color-line: #e5e5e5;
+  --color-line-2: #d4d4d4;
+  --color-ink: #0a0a0a;
+  --color-ink-2: #404040;
+  --color-ink-3: #737373;
+  --color-navy: #0a0a0a;
+  --color-amber: #ffffff;
+  --color-good: #0a0a0a;
+  --color-warn: #525252;
+  --color-bad: #171717;
+  --color-info: #0a0a0a;
 }
 
 @layer base {
@@ -45,7 +45,7 @@
   border-radius: 999px;
   background: var(--color-navy);
   border: 3px solid #fff;
-  box-shadow: 0 2px 8px rgba(15, 18, 51, 0.25);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
   cursor: grab;
 }
 .range::-moz-range-thumb {
@@ -68,21 +68,21 @@
   .animate-tile-in, .animate-tile-float { animation: none; }
 }
 
-/* Dark theme: same tokens, navy and amber on deep ink. Solid colours only. */
+/* Dark theme (default): black, white and greys only. */
 [data-theme='dark'] {
-  --color-canvas: #0b0d1f;
-  --color-surface: #13152e;
-  --color-surface-2: #1b1e3b;
-  --color-line: #262a4d;
-  --color-line-2: #343963;
-  --color-ink: #f2f3f8;
-  --color-ink-2: #c4c8db;
-  --color-ink-3: #8b91ad;
-  --color-navy: #3d47b0;
-  --color-amber: #f5b301;
-  --color-good: #34d399;
-  --color-warn: #fbbf24;
-  --color-bad: #f87171;
-  --color-info: #6f8cff;
+  --color-canvas: #000000;
+  --color-surface: #0a0a0a;
+  --color-surface-2: #141414;
+  --color-line: #262626;
+  --color-line-2: #333333;
+  --color-ink: #fafafa;
+  --color-ink-2: #d4d4d4;
+  --color-ink-3: #8a8a8a;
+  --color-navy: #1f1f1f;
+  --color-amber: #ffffff;
+  --color-good: #fafafa;
+  --color-warn: #a3a3a3;
+  --color-bad: #d4d4d4;
+  --color-info: #fafafa;
 }
 [data-theme='dark'] body { background: var(--color-canvas); }

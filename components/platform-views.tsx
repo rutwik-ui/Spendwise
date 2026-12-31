@@ -99,7 +99,7 @@ function LineChart2() {
       })}
       <motion.path d={area} fill="var(--color-navy)" fillOpacity={0.06} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8 }} />
       <motion.path d={sPath} fill="none" stroke="var(--color-navy)" strokeWidth={2.2} strokeLinecap="round" initial={{ pathLength: 0 } as never} animate={{ pathLength: 1 } as never} transition={{ duration: 1.2, ease: 'easeOut' }} />
-      <motion.path d={cPath} fill="none" stroke="var(--color-amber)" strokeWidth={2.2} strokeLinecap="round" initial={{ pathLength: 0 } as never} animate={{ pathLength: 1 } as never} transition={{ duration: 1.2, ease: 'easeOut', delay: 0.15 }} />
+      <motion.path d={cPath} fill="none" stroke="var(--color-ink-3)" strokeWidth={2.2} strokeLinecap="round" initial={{ pathLength: 0 } as never} animate={{ pathLength: 1 } as never} transition={{ duration: 1.2, ease: 'easeOut', delay: 0.15 }} />
       {['Day 1', 'Day 6', 'Day 11', 'Day 16', 'Day 21', 'Day 26', 'Day 30'].map((t, i) => (
         <text key={t} x={PAD.l + (i / 6) * iw} y={H - 8} textAnchor={i === 0 ? 'start' : i === 6 ? 'end' : 'middle'} className="fill-ink-3 font-mono text-[10px]">{t}</text>
       ))}
@@ -137,7 +137,7 @@ function BarsChart() {
             rx={3}
             y={PAD.t + ih - h}
             height={h}
-            fill="var(--color-info)"
+            fill="var(--color-ink-2)"
             initial={{ height: 0, y: PAD.t + ih }}
             animate={{ height: h, y: PAD.t + ih - h }}
             transition={{ duration: 0.7, delay: i * 0.02, ease: 'easeOut' }}
@@ -153,8 +153,8 @@ function BarsChart() {
 
 const FUNNEL = [
   { label: 'Reach', value: 312000, color: 'var(--color-navy)' },
-  { label: 'Link clicks', value: 9400, color: 'var(--color-info)' },
-  { label: 'Landing views', value: 6100, color: 'var(--color-amber)' },
+  { label: 'Link clicks', value: 9400, color: 'var(--color-ink-2)' },
+  { label: 'Landing views', value: 6100, color: 'var(--color-ink-3)' },
   { label: 'Purchases', value: 214, color: 'var(--color-good)' },
 ];
 
@@ -187,8 +187,8 @@ function FunnelChart() {
 
 const DONUT = [
   { label: 'Reels', value: 46, color: 'var(--color-navy)' },
-  { label: 'Stories', value: 28, color: 'var(--color-amber)' },
-  { label: 'Feed', value: 18, color: 'var(--color-info)' },
+  { label: 'Stories', value: 28, color: 'var(--color-ink-3)' },
+  { label: 'Feed', value: 18, color: 'var(--color-ink-2)' },
   { label: 'Carousels', value: 8, color: 'var(--color-good)' },
 ];
 

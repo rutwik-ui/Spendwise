@@ -25,7 +25,7 @@ export function FloatTile({ icon: Icon, label, tone, className = '', delay = 0, 
       style={{ animationDelay: `${delay}s` }}
     >
       <div
-        className={`animate-tile-float grid place-items-center text-white shadow-[0_18px_40px_-16px_rgba(15,18,51,0.35)] ring-1 ring-black/5 ${SIZE[size]}`}
+        className={`animate-tile-float grid place-items-center text-white shadow-[0_18px_40px_-16px_rgba(0,0,0,0.35)] ring-1 ring-black/5 ${SIZE[size]}`}
         style={{ backgroundColor: tone, animationDelay: `${delay}s` }}
       >
         <Icon className="size-[45%]" />
