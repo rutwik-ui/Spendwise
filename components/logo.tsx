@@ -4,7 +4,7 @@
  */
 export function Logo({ className = '' }: { className?: string }) {
   return (
-    <span className={`relative inline-flex h-11 shrink-0 items-center ${className}`}>
+    <span className={`relative inline-flex h-8 shrink-0 items-center ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/brand/logo-dark.png" alt="" width={512} height={512} className="logo-dark h-full w-auto" />
       {/* eslint-disable-next-line @next/next/no-img-element */}
