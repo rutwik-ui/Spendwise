@@ -85,7 +85,7 @@ export function SiteHeader() {
           </button>
           <Link
             href="/check/"
-            className="group hidden h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-navy px-5 text-sm font-medium text-white transition-transform active:scale-[0.98] sm:inline-flex"
+            className="group hidden h-10 shrink-0 items-center gap-2 whitespace-nowrap btn-3d rounded-full px-5 text-sm font-medium transition-transform active:scale-[0.98] sm:inline-flex"
           >
             Start free check
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
@@ -113,7 +113,7 @@ export function SiteHeader() {
               </Link>
             ))}
           </nav>
-          <Link href="/check/" onClick={() => setOpen(false)} className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-navy text-[15px] font-medium text-white">
+          <Link href="/check/" onClick={() => setOpen(false)} className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 btn-3d rounded-full text-[15px] font-medium">
             Start free check <ArrowRight className="size-4" aria-hidden />
           </Link>
         </div>

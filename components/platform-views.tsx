@@ -292,7 +292,7 @@ export function PlatformViews() {
               }`}
             >
               {active && (
-                <motion.span layoutId="platform-pill" className="absolute inset-0 rounded-full bg-navy" transition={{ type: 'spring', stiffness: 420, damping: 36 }} />
+                <motion.span layoutId="platform-pill" className="absolute inset-0 rounded-full pill-3d" transition={{ type: 'spring', stiffness: 420, damping: 36 }} />
               )}
               <span className="relative z-10 inline-flex items-center gap-2">
                 <Icon className="size-4" aria-hidden />

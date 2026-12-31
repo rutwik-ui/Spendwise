@@ -165,7 +165,7 @@ export function ReportView() {
 
       {/* Score scale and pillars */}
       <section className="mt-6 grid gap-6 lg:grid-cols-[1fr_1.1fr]">
-        <div className="rounded-2xl border border-line bg-surface p-7">
+        <div className="rounded-2xl border border-line surface-3d p-7">
           <h2 className="text-lg font-semibold tracking-tight">Where the score sits</h2>
           <p className="mt-1 text-sm text-ink-3">The 300 to 900 range, split into five bands.</p>
           <div className="relative mt-10">
@@ -212,7 +212,7 @@ export function ReportView() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-line bg-surface p-7">
+        <div className="rounded-2xl border border-line surface-3d p-7">
           <div className="flex items-end justify-between gap-4">
             <div>
               <h2 className="text-lg font-semibold tracking-tight">Six areas behind the score</h2>
@@ -229,7 +229,7 @@ export function ReportView() {
 
       {/* Trend and comparison */}
       <section className="mt-6 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-        <div className="rounded-2xl border border-line bg-surface p-7">
+        <div className="rounded-2xl border border-line surface-3d p-7">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h2 className="text-lg font-semibold tracking-tight">ROAS across the 30 days</h2>
@@ -242,7 +242,7 @@ export function ReportView() {
           <TrendChart base={Math.max(inputs.roas, 0.5)} />
         </div>
 
-        <div className="rounded-2xl border border-line bg-surface p-7">
+        <div className="rounded-2xl border border-line surface-3d p-7">
           <h2 className="text-lg font-semibold tracking-tight">Comparisons</h2>
           <p className="mt-1 text-sm text-ink-3">These need data from earlier periods. Add it to unlock them.</p>
           <ul className="mt-6 space-y-3">
@@ -265,7 +265,7 @@ export function ReportView() {
 
       {/* Budget split */}
       {r.budget && (
-        <section className="mt-6 rounded-2xl border border-line bg-surface p-7">
+        <section className="mt-6 rounded-2xl border border-line surface-3d p-7">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 className="text-lg font-semibold tracking-tight">Budget split against target</h2>
@@ -298,7 +298,7 @@ export function ReportView() {
 
       {/* Insights and fixes */}
       <section className="mt-6 grid gap-6 lg:grid-cols-[1fr_1.2fr]">
-        <div className="rounded-2xl border border-line bg-surface p-7">
+        <div className="rounded-2xl border border-line surface-3d p-7">
           <h2 className="text-lg font-semibold tracking-tight">Key takeaways</h2>
           <p className="mt-1 text-sm text-ink-3">What the numbers say, in plain terms.</p>
           <ul className="mt-6 space-y-4">
@@ -317,7 +317,7 @@ export function ReportView() {
           </ul>
         </div>
 
-        <div className="rounded-2xl border border-line bg-surface p-7">
+        <div className="rounded-2xl border border-line surface-3d p-7">
           <h2 className="text-lg font-semibold tracking-tight">Three fixes, ranked</h2>
           <p className="mt-1 text-sm text-ink-3">Starts with the weakest area. Re-check after your next budget cycle.</p>
           <ol className="mt-6 space-y-4">
@@ -337,7 +337,7 @@ export function ReportView() {
 
       {/* Channel and D2C split */}
       <section className="mt-6 grid gap-6 lg:grid-cols-2">
-        <div className="rounded-2xl border border-line bg-surface p-7">
+        <div className="rounded-2xl border border-line surface-3d p-7">
           <h2 className="text-lg font-semibold tracking-tight">Next channel</h2>
           <p className="mt-2 text-base font-medium">{r.channel.headline}</p>
           <ul className="mt-4 space-y-2 text-sm leading-relaxed text-ink-3">
@@ -347,7 +347,7 @@ export function ReportView() {
         </div>
 
         {d2cRows && d2cRows.some((x) => x.value !== null) && (
-          <div className="rounded-2xl border border-line bg-surface p-7">
+          <div className="rounded-2xl border border-line surface-3d p-7">
             <h2 className="text-lg font-semibold tracking-tight">D2C budget split</h2>
             <p className="mt-1 text-sm text-ink-3">Shown for information. Targets for D2C are not set yet, so this split is not scored.</p>
             <div className="mt-6 space-y-5">
@@ -369,7 +369,7 @@ export function ReportView() {
       </section>
 
       {/* Inputs used */}
-      <section className="mt-6 rounded-2xl border border-line bg-surface p-7">
+      <section className="mt-6 rounded-2xl border border-line surface-3d p-7">
         <h2 className="text-lg font-semibold tracking-tight">Numbers used</h2>
         <dl className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
           <Metric k="ROAS" v={`${inputs.roas.toFixed(2)}x`} />
@@ -384,7 +384,7 @@ export function ReportView() {
       </section>
 
       {/* Specialist contact */}
-      <section className="mt-6 rounded-2xl border border-line bg-surface p-7">
+      <section className="mt-6 rounded-2xl border border-line surface-3d p-7">
         <h2 className="text-lg font-semibold tracking-tight">Want a walkthrough of this report?</h2>
         <p className="mt-1 text-sm text-ink-3">Reach our specialists on WhatsApp or by email for detail on your numbers.</p>
         <div className="mt-6">

@@ -150,7 +150,7 @@ export default function HomePage() {
                   ['Add the purchase event to your tracking', 'Tracking'],
                 ].map(([t, tag], i) => (
                   <li key={t} className="flex items-center gap-4 rounded-xl border border-line px-4 py-3">
-                    <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-navy font-mono text-xs text-white">0{i + 1}</span>
+                    <span className="grid size-7 shrink-0 place-items-center rounded-lg btn-3d font-mono text-xs">0{i + 1}</span>
                     <span className="flex-1 text-sm text-ink-2">{t}</span>
                     <span className="hidden rounded-full bg-surface-2 px-2.5 py-1 text-xs text-ink-3 sm:inline">{tag}</span>
                   </li>
@@ -158,7 +158,7 @@ export default function HomePage() {
               </ol>
             </div>
             <div className="mt-auto" />
-            <Link href="/check/" className="group mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-navy px-5 text-sm font-medium text-white">
+            <Link href="/check/" className="group mt-8 inline-flex h-11 items-center gap-2 btn-3d rounded-full px-5 text-sm font-medium">
               Run your check
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
             </Link>
@@ -222,7 +222,7 @@ export default function HomePage() {
 
       {/* CTA */}
       <section className="mx-auto max-w-[1200px] px-5 pb-24 md:px-10">
-        <div className="relative isolate flex flex-col items-start justify-between gap-8 overflow-hidden rounded-3xl bg-navy p-10 text-white md:flex-row md:flex-wrap md:items-center md:p-14">
+        <div className="relative isolate flex flex-col items-start justify-between gap-8 overflow-hidden rounded-3xl bg-navy p-10 text-white ring-1 ring-white/10 md:flex-row md:flex-wrap md:items-center md:p-14">
           <svg aria-hidden className="pointer-events-none absolute inset-0 -z-10 h-full w-full text-white/[0.08]" width="100%" height="100%">
             <defs>
               <pattern id="cta-dots" width="24" height="24" patternUnits="userSpaceOnUse">

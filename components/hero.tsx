@@ -37,7 +37,7 @@ export function Hero() {
 
           <h1 className="mt-8 text-balance text-[44px] font-semibold leading-[1.02] tracking-[-0.035em] text-ink sm:text-[60px] md:text-[72px] xl:text-[80px]">
             Find where your ad budget{' '}
-            <span className="relative whitespace-nowrap">
+            <span className="relative whitespace-nowrap text-grad">
               leaks
               <svg aria-hidden className="absolute -bottom-2 left-0 h-3 w-full text-ink-3" viewBox="0 0 100 12" preserveAspectRatio="none">
                 <path d="M2 8 Q 25 2 50 7 T 98 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -54,7 +54,7 @@ export function Hero() {
           <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row">
             <Link
               href="/check/"
-              className="group inline-flex h-12 items-center gap-2 rounded-full bg-navy px-6 text-[15px] font-medium text-white ring-1 ring-white/10 transition duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-12px_rgba(0,0,0,0.6)] active:translate-y-0 active:scale-[0.97]"
+              className="group inline-flex h-12 items-center gap-2 btn-3d rounded-full px-6 text-[15px] font-medium transition duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-12px_rgba(0,0,0,0.6)] active:translate-y-0 active:scale-[0.97]"
             >
               Start the free check
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
@@ -96,7 +96,7 @@ export function Hero() {
           <div className="grid gap-3 md:grid-cols-[200px_1fr]">
             <aside className="hidden rounded-xl bg-surface-2 p-4 md:block">
               <div className="flex items-center gap-2.5">
-                <span className="grid size-7 place-items-center rounded-lg bg-navy font-mono text-[11px] text-white">SA</span>
+                <span className="grid size-7 place-items-center rounded-lg btn-3d font-mono text-[11px]">SA</span>
                 <span className="text-sm font-semibold">Sample account</span>
               </div>
               <ul className="mt-6 space-y-1 text-sm">
@@ -113,7 +113,7 @@ export function Hero() {
                 </div>
                 <div className="flex rounded-full border border-line bg-surface p-1 text-xs">
                   {['7d', '30d', '90d'].map((x) => (
-                    <span key={x} className={`rounded-full px-3 py-1 ${x === '30d' ? 'bg-navy text-white' : 'text-ink-3'}`}>{x}</span>
+                    <span key={x} className={`rounded-full px-3 py-1 ${x === '30d' ? 'pill-3d' : 'text-ink-3'}`}>{x}</span>
                   ))}
                 </div>
               </div>

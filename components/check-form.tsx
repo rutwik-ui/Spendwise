@@ -204,7 +204,7 @@ export function CheckForm() {
                 const on = f.category === c.key;
                 return (
                   <button key={c.key} type="button" aria-pressed={on} onClick={() => set('category', c.key)}
-                    className={`rounded-xl border p-4 text-left transition-colors ${on ? 'border-navy bg-navy text-white' : 'border-line bg-surface hover:border-line-2'}`}>
+                    className={`rounded-xl border p-4 text-left transition-colors ${on ? 'border-transparent pill-3d text-white' : 'border-line bg-surface hover:border-line-2'}`}>
                     <span className="block text-sm font-semibold">{c.title}</span>
                     <span className={`mt-1.5 block text-xs leading-relaxed ${on ? 'text-white/70' : 'text-ink-3'}`}>{c.copy}</span>
                   </button>
@@ -225,7 +225,7 @@ export function CheckForm() {
                 return (
                   <button key={g.key} type="button" aria-pressed={on}
                     onClick={() => set('goals', on ? f.goals.filter((x) => x !== g.key) : [...f.goals, g.key])}
-                    className={`inline-flex h-10 items-center gap-2 rounded-full border px-4 text-sm transition-colors ${on ? 'border-navy bg-navy text-white' : 'border-line bg-surface text-ink-2 hover:border-line-2'}`}>
+                    className={`inline-flex h-10 items-center gap-2 rounded-full border px-4 text-sm transition-colors ${on ? 'border-transparent pill-3d text-white' : 'border-line bg-surface text-ink-2 hover:border-line-2'}`}>
                     {on && <Check className="size-4" aria-hidden />}{g.label}
                   </button>
                 );
@@ -286,7 +286,7 @@ export function CheckForm() {
           <div className="mt-8 flex flex-col-reverse items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
             <Link href="/" className="text-center text-sm text-ink-3 hover:text-ink">Back to home</Link>
             <button type="submit" disabled={submitting}
-              className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-navy px-7 text-[15px] font-medium text-white transition-transform active:scale-[0.98] disabled:opacity-60">
+              className="group inline-flex h-12 items-center justify-center gap-2 btn-3d rounded-full px-7 text-[15px] font-medium transition-transform active:scale-[0.98] disabled:opacity-60">
               {submitting ? 'Building your report…' : 'Get my health score'}
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
             </button>
