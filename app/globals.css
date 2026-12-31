@@ -189,3 +189,7 @@ select:-webkit-autofill {
   caret-color: var(--color-ink);
   transition: background-color 9999s ease-out 0s;
 }
+
+/* Text selection inside the site's fields and page: match the theme instead of the browser's blue. */
+::selection { background: var(--color-ink); color: var(--color-canvas); }
+input::selection, textarea::selection, select::selection { background: var(--color-ink); color: var(--color-canvas); }
