@@ -174,3 +174,18 @@ html { scroll-behavior: smooth; }
 /* Logo swap by theme: black mark on light, white mark on dark. */
 [data-theme='light'] .logo-dark { display: none; }
 [data-theme='dark'] .logo-light { display: none; }
+
+/* Browser autofill: keep the site's own field colours instead of the browser's white or blue. */
+:root { color-scheme: light; }
+[data-theme='dark'] { color-scheme: dark; }
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px var(--color-canvas) inset !important;
+  box-shadow: 0 0 0 1000px var(--color-canvas) inset !important;
+  -webkit-text-fill-color: var(--color-ink) !important;
+  caret-color: var(--color-ink);
+  transition: background-color 9999s ease-out 0s;
+}
