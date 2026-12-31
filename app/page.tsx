@@ -5,6 +5,7 @@ import { PlatformViews } from '@/components/platform-views';
 import { Calculator } from '@/components/calculator';
 import { SectionHead } from '@/components/section-head';
 import { TiltCard } from '@/components/tilt-card';
+import { ContactSpecialists } from '@/components/contact-specialists';
 
 const PILLARS = [
   { name: 'Efficiency', w: 25, icon: CircleGauge },
@@ -221,7 +222,7 @@ export default function HomePage() {
 
       {/* CTA */}
       <section className="mx-auto max-w-[1200px] px-5 pb-24 md:px-10">
-        <div className="relative isolate flex flex-col items-start justify-between gap-8 overflow-hidden rounded-3xl bg-navy p-10 text-white md:flex-row md:items-center md:p-14">
+        <div className="relative isolate flex flex-col items-start justify-between gap-8 overflow-hidden rounded-3xl bg-navy p-10 text-white md:flex-row md:flex-wrap md:items-center md:p-14">
           <svg aria-hidden className="pointer-events-none absolute inset-0 -z-10 h-full w-full text-white/[0.08]" width="100%" height="100%">
             <defs>
               <pattern id="cta-dots" width="24" height="24" patternUnits="userSpaceOnUse">
@@ -238,6 +239,10 @@ export default function HomePage() {
             Start the free check
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
           </Link>
+          <div className="relative w-full min-w-0 basis-full border-t border-white/15 pt-8">
+            <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.16em] text-white/60">Want the detailed breakdown? Talk to a specialist</p>
+            <ContactSpecialists tone="dark" />
+          </div>
         </div>
       </section>
     </>

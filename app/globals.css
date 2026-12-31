@@ -5,14 +5,14 @@
   --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-canvas: #fafafa;
-  --color-surface: #ffffff;
-  --color-surface-2: #f2f2f2;
-  --color-line: #e5e5e5;
-  --color-line-2: #d4d4d4;
-  --color-ink: #0a0a0a;
-  --color-ink-2: #404040;
-  --color-ink-3: #737373;
+  --color-canvas: #ffffff;
+  --color-surface: #f7f7f7;
+  --color-surface-2: #eeeeee;
+  --color-line: #e2e2e2;
+  --color-line-2: #c9c9c9;
+  --color-ink: #050505;
+  --color-ink-2: #2b2b2b;
+  --color-ink-3: #6b6b6b;
   --color-navy: #0a0a0a;
   --color-amber: #ffffff;
   --color-good: #0a0a0a;
@@ -22,8 +22,11 @@
 }
 
 @layer base {
-  html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
-  body { background: var(--color-canvas); color: var(--color-ink); font-family: var(--font-sans); }
+  html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; font-feature-settings: 'ss01', 'cv11'; }
+  body { background: var(--color-canvas); color: var(--color-ink); font-family: var(--font-sans); letter-spacing: -0.005em; }
+  /* Display headings: tight, confident tracking like the reference */
+  h1, h2 { letter-spacing: -0.035em; font-weight: 600; }
+  h3 { letter-spacing: -0.02em; font-weight: 600; }
   :focus-visible { outline: 2px solid var(--color-info); outline-offset: 2px; border-radius: 6px; }
 }
 
