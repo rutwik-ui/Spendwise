@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #f4f5f8;
+  --color-surface: #ffffff;
+  --color-surface-2: #f0f1f5;
+  --color-line: #e3e5ec;
+  --color-line-2: #d0d4de;
+  --color-ink: #0f1233;
+  --color-ink-2: #3c4156;
+  --color-ink-3: #6b7189;
+  --color-navy: #14163a;
+  --color-amber: #f5b301;
+  --color-good: #15803d;
+  --color-warn: #b45309;
+  --color-bad: #b42318;
+  --color-info: #2f5bd3;
+}
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  body { background: var(--color-canvas); color: var(--color-ink); font-family: var(--font-sans); }
+  :focus-visible { outline: 2px solid var(--color-info); outline-offset: 2px; border-radius: 6px; }
+}
+
+/* Range slider: solid colours only */
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-surface-2);
+  outline: none;
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--color-navy);
+  border: 3px solid #fff;
+  box-shadow: 0 2px 8px rgba(15, 18, 51, 0.25);
+  cursor: grab;
+}
+.range::-moz-range-thumb {
+  width: 20px; height: 20px; border-radius: 999px; background: var(--color-navy); border: 3px solid #fff; cursor: grab;
+}
+.range:focus-visible { outline: 2px solid var(--color-info); outline-offset: 4px; }
+
+/* Decorative tile motion (CSS only, solid colours) */
+@keyframes tile-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes tile-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.animate-tile-in { animation: tile-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.animate-tile-float { animation: tile-float 6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-tile-in, .animate-tile-float { animation: none; }
+}
+
+/* Dark theme: same tokens, navy and amber on deep ink. Solid colours only. */
+[data-theme='dark'] {
+  --color-canvas: #0b0d1f;
+  --color-surface: #13152e;
+  --color-surface-2: #1b1e3b;
+  --color-line: #262a4d;
+  --color-line-2: #343963;
+  --color-ink: #f2f3f8;
+  --color-ink-2: #c4c8db;
+  --color-ink-3: #8b91ad;
+  --color-navy: #3d47b0;
+  --color-amber: #f5b301;
+  --color-good: #34d399;
+  --color-warn: #fbbf24;
+  --color-bad: #f87171;
+  --color-info: #6f8cff;
+}
+[data-theme='dark'] body { background: var(--color-canvas); }
