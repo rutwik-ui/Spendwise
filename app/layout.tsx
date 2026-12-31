@@ -11,12 +11,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="dark">
       <head>
         {/* Set the saved theme before paint so the page never flashes the wrong colours */}
         <script
           dangerouslySetInnerHTML={{
-            __html: "try{var t=localStorage.getItem('ahc-theme');if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t}}catch(e){}",
+            __html: "try{var t=localStorage.getItem('ahc-theme');document.documentElement.dataset.theme=(t==='light'?'light':'dark')}catch(e){}",
           }}
         />
       </head>
