@@ -121,7 +121,7 @@ export function Hero() {
               <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
                 {[
                   { k: 'ROAS', v: '2.4x', d: '+0.3 vs prior' },
-                  { k: 'Cost per lead', v: '₹264', d: 'Under ₹350 target' },
+                  { k: 'CPP', v: '₹264', d: 'Under ₹350 target' },
                   { k: 'Monthly spend', v: '₹1.5L', d: 'Daily budget ₹5,000' },
                   { k: 'Health score', v: '742', d: 'Good band' },
                 ].map((c) => (

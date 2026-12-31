@@ -239,7 +239,7 @@ export function CheckForm() {
             <Text label="ROAS" suffix="x" inputMode="decimal" value={f.roas} onChange={(v) => set('roas', v)} error={errors.roas} />
             <Text label="Campaigns running" inputMode="numeric" value={f.campaigns} onChange={(v) => set('campaigns', v)} error={errors.campaigns} />
             <Text label="Daily budget" prefix="₹" inputMode="numeric" value={f.dailyBudget} onChange={(v) => set('dailyBudget', v)} />
-            <Text label="Cost per lead" prefix="₹" inputMode="numeric" value={f.cpl} onChange={(v) => set('cpl', v)} hint="Leave blank for purchases" />
+            <Text label="CPP (cost per purchase)" prefix="₹" inputMode="numeric" value={f.cpl} onChange={(v) => set('cpl', v)} hint="Leave blank if you do not track purchases" />
             <Text label="Link CTR" suffix="%" inputMode="decimal" value={f.ctr} onChange={(v) => set('ctr', v)} />
             <Text label="Frequency" inputMode="decimal" value={f.frequency} onChange={(v) => set('frequency', v)} hint="Watch above 3" />
             <Text label="Budget change, last 30 days" suffix="%" inputMode="decimal" value={f.budgetChange} onChange={(v) => set('budgetChange', v)} />

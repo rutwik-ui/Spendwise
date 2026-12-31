@@ -373,7 +373,7 @@ export function ReportView() {
         <h2 className="text-lg font-semibold tracking-tight">Numbers used</h2>
         <dl className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
           <Metric k="ROAS" v={`${inputs.roas.toFixed(2)}x`} />
-          <Metric k="Cost per lead" v={inputs.cpl === null ? 'Not entered' : `₹${Math.round(inputs.cpl).toLocaleString('en-IN')}`} />
+          <Metric k="CPP (cost per purchase)" v={inputs.cpl === null ? 'Not entered' : `₹${Math.round(inputs.cpl).toLocaleString('en-IN')}`} />
           <Metric k="Link CTR" v={inputs.ctr === null ? 'Not entered' : `${inputs.ctr}%`} />
           <Metric k="Frequency" v={inputs.frequency === null ? 'Not entered' : String(inputs.frequency)} />
           <Metric k="Campaigns" v={String(inputs.campaigns)} />
@@ -531,11 +531,11 @@ function buildKpis(i: Inputs): Kpi[] {
       fill: i.frequency === null ? null : Math.min(100, (i.frequency / 5) * 100),
     },
     {
-      label: 'Cost per lead',
+      label: 'CPP',
       value: i.cpl === null ? 'Not entered' : `₹${Math.round(i.cpl).toLocaleString('en-IN')}`,
       status: i.cpl === null ? 'Not entered' : 'Recorded',
       tone: 'neutral',
-      note: 'Average cost to generate one lead. Compare it with your own target.',
+      note: 'Average cost to get one purchase. Compare it with your own target.',
       fill: null,
     },
     {

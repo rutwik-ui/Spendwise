@@ -75,20 +75,20 @@ function efficiency(i: Inputs): Omit<Pillar, 'key' | 'label' | 'weight'> {
   const roasScore = roas >= 4 ? 100 : roas >= 3 ? 90 : roas >= 2 ? 75 : roas >= 1.5 ? 55 : roas >= 1 ? 35 : 10;
   reasons.push(`ROAS is ${roas.toFixed(2)}x, ${roas >= REF.roasFloor ? 'at or above' : 'below'} the 2x floor.`);
   if (i.cpl === null) {
-    reasons.push('Cost per lead was not entered, so only ROAS was scored.');
+    reasons.push('Cost per purchase was not entered, so only ROAS was scored.');
     return { score: roasScore, reasons };
   }
   const cpl = i.cpl;
   let cplScore: number;
   if (cpl <= REF.cplHigh) {
     cplScore = 100;
-    reasons.push(`Cost per lead is ${rupees(cpl)}, within the ${rupees(REF.cplHigh)} target line.`);
+    reasons.push(`Cost per purchase is ${rupees(cpl)}, within the ${rupees(REF.cplHigh)} target line.`);
   } else if (cpl <= REF.cplPause) {
     cplScore = 60;
-    reasons.push(`Cost per lead is ${rupees(cpl)}, above the ${rupees(REF.cplHigh)} target but under the ${rupees(REF.cplPause)} pause line.`);
+    reasons.push(`Cost per purchase is ${rupees(cpl)}, above the ${rupees(REF.cplHigh)} target but under the ${rupees(REF.cplPause)} pause line.`);
   } else {
     cplScore = 25;
-    reasons.push(`Cost per lead is ${rupees(cpl)}, above the ${rupees(REF.cplPause)} pause line.`);
+    reasons.push(`Cost per purchase is ${rupees(cpl)}, above the ${rupees(REF.cplPause)} pause line.`);
   }
   return { score: Math.round((roasScore + cplScore) / 2), reasons };
 }
@@ -167,7 +167,7 @@ function lead(i: Inputs): Omit<Pillar, 'key' | 'label' | 'weight'> {
 }
 
 const FIX_BANK: Record<PillarKey, [string, string]> = {
-  efficiency: ['Fix the offer before adding budget', 'Rebuild the weakest campaign around one clear offer. Aim for ROAS above 2x and cost per lead under ₹350 before you scale.'],
+  efficiency: ['Fix the offer before adding budget', 'Rebuild the weakest campaign around one clear offer. Aim for ROAS above 2x and cost per purchase under ₹350 before you scale.'],
   creative: ['Refresh tired creative', 'Replace ads with frequency above 3 and test three new hooks this week. Give each new ad about ₹3,000 before you judge it.'],
   budget: ['Rebalance the budget split', 'Move spend toward the always-on lead campaign until the split sits near 50% always-on, 30% testing and 20% lead magnet.'],
   funnel: ['Turn on conversion tracking', 'Install the Meta Pixel and Conversions API, and set GA4 events for form submit and purchase. Without tracking the score cannot go above 500.'],

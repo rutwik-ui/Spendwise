@@ -17,7 +17,7 @@ const PILLARS = [
 ];
 
 const STEPS = [
-  { icon: Upload, t: 'Submit your data', d: "Enter one account's last 30 days: spend, ROAS, cost per lead or purchase, CTR, frequency and budget." },
+  { icon: Upload, t: 'Submit your data', d: "Enter one account's last 30 days: spend, ROAS, cost per purchase, CTR, frequency and budget." },
   { icon: BarChart3, t: 'Receive your report', d: 'A 300 to 900 health score across six weighted areas, a budget check, a Meta or Google recommendation and ROAS projections.' },
   { icon: ListChecks, t: 'Act on three fixes', d: 'The top three improvements, ranked by likely impact. Start with the first and re-check after your next budget cycle.' },
 ];
