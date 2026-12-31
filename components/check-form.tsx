@@ -140,18 +140,43 @@ export function CheckForm() {
     window.location.href = '/report/';
   }
 
+  const [active, setActive] = useState(STEPS[0].id);
+  useEffect(() => {
+    const els = STEPS.map((st) => document.getElementById(st.id)).filter(Boolean) as HTMLElement[];
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]) setActive(visible[0].target.id);
+      },
+      { rootMargin: '-30% 0px -60% 0px' }
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+  const activeIndex = Math.max(0, STEPS.findIndex((st) => st.id === active));
+
   return (
     <form onSubmit={onSubmit} noValidate className="grid gap-8 lg:grid-cols-[260px_1fr]">
       <aside className="lg:sticky lg:top-28 lg:self-start">
-        <ol className="space-y-2">
-          {STEPS.map((s, i) => (
-            <li key={s.id}>
-              <a href={`#${s.id}`} className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-ink-3 transition-colors hover:bg-surface hover:text-ink">
-                <span className="grid size-6 place-items-center rounded-full border border-line font-mono text-[11px]">{i + 1}</span>
-                {s.label}
-              </a>
-            </li>
-          ))}
+        <div className="mb-4 h-1 overflow-hidden rounded-full bg-surface-2" aria-hidden>
+          <div className="h-1 rounded-full bg-ink transition-[width] duration-500" style={{ width: `${((activeIndex + 1) / STEPS.length) * 100}%` }} />
+        </div>
+        <ol className="space-y-1">
+          {STEPS.map((s, i) => {
+            const on = s.id === active;
+            return (
+              <li key={s.id}>
+                <a
+                  href={`#${s.id}`}
+                  aria-current={on ? 'step' : undefined}
+                  className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${on ? 'bg-surface font-medium text-ink ring-1 ring-line' : 'text-ink-3 hover:text-ink'}`}
+                >
+                  <span className={`grid size-6 place-items-center rounded-full border font-mono text-[11px] ${on ? 'border-ink bg-ink text-canvas' : 'border-line'}`}>{i + 1}</span>
+                  {s.label}
+                </a>
+              </li>
+            );
+          })}
         </ol>
         <div className="mt-8 rounded-xl border border-line bg-surface p-5 text-sm leading-relaxed text-ink-3">
           <p className="flex items-center gap-2 font-medium text-ink-2"><Lock className="size-4" aria-hidden />Your numbers stay private</p>
