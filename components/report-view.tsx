@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { TiltCard } from '@/components/tilt-card';
 import { motion } from 'framer-motion';
 import { ArrowRight, RotateCcw } from 'lucide-react';
 import type { Inputs, Result } from '@/lib/score';
@@ -64,6 +65,7 @@ export function ReportView() {
   return (
     <div className="mx-auto max-w-[1200px] px-5 pb-24 pt-12 md:px-10 md:pt-16">
       {/* Header */}
+      <TiltCard max={3}>
       <header className="grid gap-8 rounded-3xl border border-line bg-surface p-8 md:grid-cols-[auto_1fr] md:items-center md:p-10">
         <div className="relative mx-auto grid size-[220px] place-items-center">
           <svg viewBox="0 0 220 220" className="absolute inset-0 size-full -rotate-90" aria-hidden>
@@ -99,6 +101,7 @@ export function ReportView() {
           </div>
         </div>
       </header>
+      </TiltCard>
 
       {/* Pillars */}
       <section className="mt-6 grid gap-6 lg:grid-cols-[1fr_1fr]">

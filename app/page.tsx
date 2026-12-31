@@ -4,6 +4,7 @@ import { Hero } from '@/components/hero';
 import { PlatformViews } from '@/components/platform-views';
 import { Calculator } from '@/components/calculator';
 import { SectionHead } from '@/components/section-head';
+import { TiltCard } from '@/components/tilt-card';
 
 const PILLARS = [
   { name: 'Efficiency', w: 25, icon: CircleGauge },
@@ -69,7 +70,9 @@ export default function HomePage() {
         <ol className="relative mt-12 grid gap-5 md:grid-cols-3">
           <span aria-hidden className="absolute left-0 right-0 top-[27px] hidden h-px bg-line md:block" />
           {STEPS.map((s, i) => (
-            <li key={s.t} className="relative flex flex-col rounded-2xl border border-line bg-surface p-7">
+            <li key={s.t} className="relative">
+            <TiltCard max={4}>
+            <div className="flex h-full flex-col rounded-2xl border border-line bg-surface p-7">
               <div className="flex items-center justify-between">
                 <span className="relative z-10 grid size-14 place-items-center rounded-2xl border border-line-2 bg-canvas font-mono text-sm text-ink">0{i + 1}</span>
                 <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-3">{['Input', 'Output', 'Action'][i]}</span>
@@ -79,6 +82,8 @@ export default function HomePage() {
                 {s.t}
               </h3>
               <p className="mt-3 leading-relaxed text-ink-3">{s.d}</p>
+            </div>
+            </TiltCard>
             </li>
           ))}
         </ol>
@@ -177,7 +182,8 @@ export default function HomePage() {
         <SectionHead eyebrow="Start" title="What are you checking?" copy="Pick the closest category. It changes how the budget split is read." />
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           {CATEGORIES.map((c) => (
-            <Link key={c.t} href={c.href} className="group flex flex-col rounded-2xl border border-line bg-surface p-7 transition-colors hover:border-line-2">
+            <TiltCard key={c.t} max={4}>
+            <Link href={c.href} className="group flex h-full flex-col rounded-2xl border border-line bg-surface p-7 transition-[border-color,transform] duration-300 ease-out hover:border-line-2 active:scale-[0.99]">
               <c.icon className="size-5 text-ink-3" aria-hidden />
               <h3 className="mt-8 text-xl font-semibold tracking-tight">{c.t}</h3>
               <p className="mt-3 flex-1 leading-relaxed text-ink-3">{c.d}</p>
@@ -186,6 +192,7 @@ export default function HomePage() {
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
               </span>
             </Link>
+            </TiltCard>
           ))}
         </div>
       </section>

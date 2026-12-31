@@ -29,11 +29,12 @@ export function TiltCard({ children, max = 5, className = '' }: { children: Reac
   };
 
   return (
-    <div style={{ perspective: 1400 }} className={className}>
+    <div style={{ perspective: 1400 }} className={`h-full ${className}`}>
       <motion.div
         ref={ref}
         onPointerMove={onMove}
         onPointerLeave={onLeave}
+        className="h-full"
         style={reduce ? undefined : { rotateX: rotX, rotateY: rotY, transformStyle: 'preserve-3d', willChange: 'transform' }}
       >
         {children}
