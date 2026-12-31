@@ -6,7 +6,7 @@ export function SectionHead({ eyebrow, title, copy, link }: { eyebrow?: string; 
   return (
     <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
       <div className="max-w-3xl">
-        {eyebrow && <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-3">{eyebrow}</p>}
+        {eyebrow && <p className="inline-flex font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-grad">{eyebrow}</p>}
         <h2 className="mt-3 text-[34px] font-semibold leading-[1.1] tracking-[-0.03em] text-ink md:text-[46px] xl:whitespace-nowrap">{title}</h2>
         {copy && <p className="mt-4 text-base leading-relaxed text-ink-3 md:text-[17px]">{copy}</p>}
       </div>

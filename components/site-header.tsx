@@ -4,11 +4,14 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Search, Moon, Sun, ArrowRight, Menu, X } from 'lucide-react';
 import { Logo } from './logo';
+import { SearchPalette } from './search-palette';
+import { goTo } from '@/lib/scroll';
 
 const NAV = [
   { href: '/#method', label: 'Method' },
   { href: '/#calculator', label: 'Calculator' },
   { href: '/#report', label: 'Report' },
+  { href: '/#faq', label: 'FAQ' },
   { href: '/privacy/', label: 'Privacy' },
 ];
 
@@ -18,6 +21,7 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [theme, setTheme] = useState<Theme>('light');
+  const [searchOpen, setSearchOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -28,11 +32,22 @@ export function SiteHeader() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : '';
+    function onKey(e: KeyboardEvent) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((o) => !o);
+      }
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = open || searchOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
-  }, [open]);
+  }, [open, searchOpen]);
 
   function toggleTheme() {
     const next: Theme = theme === 'light' ? 'dark' : 'light';
@@ -60,21 +75,34 @@ export function SiteHeader() {
 
         <nav aria-label="Main" className="hidden items-center gap-0.5 xl:flex">
           {NAV.map((item) => (
-            <Link key={item.href} href={item.href} className="rounded-full px-3.5 py-2 text-sm text-ink-2 transition-colors hover:bg-surface hover:text-ink">
+            <Link key={item.href} href={item.href} onClick={(e) => { if (goTo(item.href)) e.preventDefault(); }} className="rounded-full px-3.5 py-2 text-sm text-ink-2 transition-colors hover:bg-surface hover:text-ink">
               {item.label}
             </Link>
           ))}
         </nav>
 
         <div className="mx-auto hidden w-full max-w-[380px] lg:block">
-          <label className="flex h-10 items-center gap-2.5 rounded-full border border-line bg-surface px-4 text-sm text-ink-3">
+          <button
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            aria-label="Search sections and pages"
+            className="flex h-10 w-full items-center gap-2.5 rounded-full border border-line surface-3d px-4 text-left text-sm text-ink-3 transition-colors hover:border-line-2 hover:text-ink-2"
+          >
             <Search className="size-4 shrink-0" aria-hidden />
             <span className="truncate">Search metrics, platforms, fixes</span>
             <kbd className="ml-auto rounded-md border border-line px-1.5 py-0.5 font-mono text-[11px] text-ink-3">⌘K</kbd>
-          </label>
+          </button>
         </div>
 
         <div className="ml-auto flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            aria-label="Search"
+            className="grid size-10 place-items-center rounded-full border border-line surface-3d text-ink-2 transition-colors hover:text-ink lg:hidden"
+          >
+            <Search className="size-4" aria-hidden />
+          </button>
           <button
             type="button"
             onClick={toggleTheme}
@@ -108,7 +136,7 @@ export function SiteHeader() {
         <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-16 z-50 overflow-y-auto border-t border-line bg-canvas px-5 py-6 xl:hidden">
           <nav aria-label="Mobile" className="flex flex-col gap-1">
             {NAV.map((item) => (
-              <Link key={item.href} href={item.href} onClick={() => setOpen(false)} className="rounded-xl px-4 py-3.5 text-base text-ink hover:bg-surface">
+              <Link key={item.href} href={item.href} onClick={(e) => { if (goTo(item.href)) e.preventDefault(); setOpen(false); }} className="rounded-xl px-4 py-3.5 text-base text-ink hover:bg-surface">
                 {item.label}
               </Link>
             ))}
@@ -118,6 +146,7 @@ export function SiteHeader() {
           </Link>
         </div>
       )}
+      <SearchPalette open={searchOpen} onClose={() => setSearchOpen(false)} />
     </>
   );
 }

@@ -179,7 +179,7 @@ export default function HomePage() {
       </section>
 
       {/* Categories */}
-      <section className="mx-auto max-w-[1200px] px-5 py-24 md:px-10">
+      <section id="categories" className="mx-auto max-w-[1200px] px-5 py-24 md:px-10">
         <SectionHead eyebrow="Start" title="What are you checking?" copy="Pick the closest category. It changes how the budget split is read." />
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           {CATEGORIES.map((c) => (
@@ -199,7 +199,7 @@ export default function HomePage() {
       </section>
 
       {/* FAQ */}
-      <section className="mx-auto max-w-[1200px] px-5 py-24 md:px-10">
+      <section id="faq" className="mx-auto max-w-[1200px] px-5 py-24 md:px-10">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-3">Questions</p>

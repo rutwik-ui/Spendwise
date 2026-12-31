@@ -163,3 +163,10 @@
   --color-info: #fafafa;
 }
 [data-theme='dark'] body { background: var(--color-canvas); }
+
+/* Smooth in-page navigation. Sections clear the sticky header when they land. */
+html { scroll-behavior: smooth; }
+[id] { scroll-margin-top: 96px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
