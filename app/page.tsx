@@ -235,7 +235,7 @@ export default function HomePage() {
             <h2 className="text-[32px] font-semibold leading-tight tracking-[-0.02em] md:text-[40px]">Start from the numbers you already have.</h2>
             <p className="mt-4 text-white/70">Last 30 days, a few minutes, and a clear next step.</p>
           </div>
-          <Link href="/check/" className="group inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-amber px-6 text-[15px] font-medium text-navy">
+          <Link href="/check/" className="btn-3d group inline-flex h-12 shrink-0 items-center gap-2 rounded-full px-6 text-[15px] font-medium">
             Start the free check
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
           </Link>

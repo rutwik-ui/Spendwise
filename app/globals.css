@@ -71,6 +71,53 @@
   .animate-tile-in, .animate-tile-float { animation: none; }
 }
 
+/* Premium accents. The base stays black and white; these add depth to selected elements only. */
+
+/* 3D button: dark body, soft top highlight, warm-to-cool rim (as on the reference CTA). */
+.btn-3d {
+  position: relative;
+  isolation: isolate;
+  color: #fafafa;
+  background: linear-gradient(180deg, #1d1d1d 0%, #0b0b0b 55%, #050505 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.6),
+    0 14px 28px -14px rgba(0, 0, 0, 0.8),
+    0 2px 6px rgba(0, 0, 0, 0.35);
+  transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 300ms ease-out;
+}
+.btn-3d::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(120deg, #f5b58a 0%, #c4a8ff 50%, #8fb7ff 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.btn-3d:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 20px 36px -16px rgba(0, 0, 0, 0.9),
+    0 0 0 4px rgba(196, 168, 255, 0.1);
+}
+.btn-3d:active { transform: translateY(0) scale(0.98); }
+
+/* Chart bars: a monochrome metallic sheen with a highlight, so they read as 3D. */
+.bar-3d {
+  background: linear-gradient(90deg, var(--color-ink-3) 0%, var(--color-ink) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 14px -8px rgba(0, 0, 0, 0.5);
+  border-radius: 999px;
+}
+
+/* Score ring: a soft glow under the gradient stroke. */
+.ring-glow { filter: drop-shadow(0 0 16px rgba(196, 168, 255, 0.22)); }
+
 /* Dark theme (default): black, white and greys only. */
 [data-theme='dark'] {
   --color-canvas: #000000;
