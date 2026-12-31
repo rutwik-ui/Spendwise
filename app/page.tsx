@@ -66,18 +66,22 @@ export default function HomePage() {
           copy="The check does the arithmetic. You get a score you can compare, and the three changes most likely to matter."
           link={{ href: '/check/', label: 'Start the check' }}
         />
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
+        <ol className="relative mt-12 grid gap-5 md:grid-cols-3">
+          <span aria-hidden className="absolute left-0 right-0 top-[27px] hidden h-px bg-line md:block" />
           {STEPS.map((s, i) => (
-            <article key={s.t} className="rounded-2xl border border-line bg-surface p-7">
+            <li key={s.t} className="relative flex flex-col rounded-2xl border border-line bg-surface p-7">
               <div className="flex items-center justify-between">
-                <span className="grid size-10 place-items-center rounded-xl bg-navy font-mono text-sm text-white">0{i + 1}</span>
-                <s.icon className="size-5 text-ink-3" aria-hidden />
+                <span className="relative z-10 grid size-14 place-items-center rounded-2xl border border-line-2 bg-canvas font-mono text-sm text-ink">0{i + 1}</span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-3">{['Input', 'Output', 'Action'][i]}</span>
               </div>
-              <h3 className="mt-8 text-xl font-semibold tracking-tight">{s.t}</h3>
+              <h3 className="mt-8 flex items-center gap-3 text-xl font-semibold tracking-tight">
+                <s.icon className="size-5 text-ink-3" aria-hidden />
+                {s.t}
+              </h3>
               <p className="mt-3 leading-relaxed text-ink-3">{s.d}</p>
-            </article>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
 
       {/* Score pillars */}
@@ -120,6 +124,14 @@ export default function HomePage() {
                 <div key={x} className="flex items-center gap-3 rounded-xl bg-surface-2 px-4 py-3.5 text-sm text-ink-2">
                   <Check className="size-4 text-good" aria-hidden />
                   {x}
+                </div>
+              ))}
+            </div>
+            <div className="mt-8 grid grid-cols-3 gap-3">
+              {[['Score', '742'], ['Band', 'Good'], ['Weakest area', 'Creative 62']].map(([k, v]) => (
+                <div key={k} className="rounded-xl border border-line px-4 py-3">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-3">{k}</p>
+                  <p className="mt-1.5 text-base font-semibold tabular-nums">{v}</p>
                 </div>
               ))}
             </div>
@@ -202,12 +214,20 @@ export default function HomePage() {
 
       {/* CTA */}
       <section className="mx-auto max-w-[1200px] px-5 pb-24 md:px-10">
-        <div className="flex flex-col items-start justify-between gap-8 rounded-3xl bg-navy p-10 text-white md:flex-row md:items-center md:p-14">
+        <div className="relative isolate flex flex-col items-start justify-between gap-8 overflow-hidden rounded-3xl bg-navy p-10 text-white md:flex-row md:items-center md:p-14">
+          <svg aria-hidden className="pointer-events-none absolute inset-0 -z-10 h-full w-full text-white/[0.08]" width="100%" height="100%">
+            <defs>
+              <pattern id="cta-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+                <circle cx="1.5" cy="1.5" r="1.1" fill="currentColor" />
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#cta-dots)" />
+          </svg>
           <div className="max-w-xl">
             <h2 className="text-[32px] font-semibold leading-tight tracking-[-0.02em] md:text-[40px]">Start from the numbers you already have.</h2>
             <p className="mt-4 text-white/70">Last 30 days, a few minutes, and a clear next step.</p>
           </div>
-          <Link href="/check/" className="group inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-amber px-6 text-[15px] font-medium text-ink">
+          <Link href="/check/" className="group inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-amber px-6 text-[15px] font-medium text-navy">
             Start the free check
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
           </Link>
